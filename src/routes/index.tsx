@@ -72,7 +72,7 @@ function Index() {
     <div className="min-h-screen bg-background font-sans text-foreground">
       <header className="sticky top-0 z-20 border-b border-border/50 bg-background/80 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <a href="#" className="text-xl font-bold">musoev.live</a>
+          <a href="#" className="text-xl font-bold">ozodbek.dev</a>
           <nav className="hidden gap-6 text-sm text-muted-foreground md:flex">
             {nav.map((n) => <a key={n} href={`#${n.toLowerCase()}`} className="hover:text-foreground">{n}</a>)}
           </nav>
@@ -181,7 +181,7 @@ function Index() {
           </form>
         </section>
       </main>
-      <footer className="border-t py-8 text-center text-xs text-muted-foreground">© 2026 musoev.live</footer>
+      <footer className="border-t py-8 text-center text-xs text-muted-foreground">© 2026 ozodbek.dev</footer>
     </div>
   );
 }
