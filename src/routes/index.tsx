@@ -1,11 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Github, Linkedin, Send, Mail } from "lucide-react";
+import { AnimatedSkill, HeroBackground, MotionCard, usePointerMotion, useReplayInView } from "@/components/portfolio-motion";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Ozodbek — Full-Stack & Mobile Developer" },
       { name: "description", content: "Ozodbek: full-stack and mobile developer based in Czechia." },
+      { property: "og:title", content: "Ozodbek — Full-Stack & Mobile Developer" },
+      { property: "og:description", content: "Ozodbek: full-stack and mobile developer based in Czechia." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
@@ -68,6 +73,8 @@ function Orbit() {
 }
 
 function Index() {
+  const heroMotion = usePointerMotion<HTMLElement>();
+  const skillMotion = useReplayInView();
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
       <header className="sticky top-0 z-20 border-b border-border/50 bg-background/80 backdrop-blur">
@@ -81,7 +88,8 @@ function Index() {
       </header>
 
       <main className="mx-auto max-w-6xl px-6">
-        <section id="about" className="grid items-center gap-12 py-20 lg:grid-cols-[1.2fr_1fr] lg:py-28">
+        <section {...heroMotion} id="about" className="hero-motion grid items-center gap-12 py-20 lg:grid-cols-[1.2fr_1fr] lg:py-28">
+          <HeroBackground />
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium text-teal"><span className="size-1.5 rounded-full bg-teal" />AVAILABLE FOR OPPORTUNITIES</span>
             <p className="mt-8">Hey, I’m Ozodbek.</p>
@@ -101,7 +109,7 @@ function Index() {
             {projects.map((p) => {
               const t = tones[p.tone];
               return (
-                <article key={p.title} className="rounded-xl border bg-card p-3 transition hover:-translate-y-1">
+                <MotionCard key={p.title} className="rounded-xl border bg-card p-3">
                   <div className={`rounded-lg ${t.bg} p-5`}>
                     <p className={`text-xs ${t.text}`}>{p.tag}</p>
                     <div className="mt-4 rounded-md border bg-background/60 p-4">
@@ -118,7 +126,7 @@ function Index() {
                     <p className="mt-4 text-xs">{p.stack}</p>
                     <div className="mt-4 flex gap-4 text-xs text-muted-foreground"><span>Live Demo · Coming soon</span><span>GitHub · Coming soon</span></div>
                   </div>
-                </article>
+                </MotionCard>
               );
             })}
           </div>
@@ -127,12 +135,9 @@ function Index() {
         <section id="skills" className="py-20">
           <Label>02 / My toolkit</Label>
           <h2 className="mt-4 text-4xl font-bold tracking-tight">The stack behind the experience.</h2>
-          <div className="mt-12 grid gap-x-12 gap-y-6 md:grid-cols-2">
-            {skills.map(([n, v]) => (
-              <div key={n}>
-                <div className="flex justify-between text-sm"><span>{n}</span><span className="text-muted-foreground">{v}%</span></div>
-                <div className="mt-2 h-2 rounded-full bg-muted"><div className="h-full rounded-full bg-linear-to-r from-sky to-violet" style={{ width: `${v}%` }} /></div>
-              </div>
+          <div ref={skillMotion.ref} className="mt-12 grid gap-x-12 gap-y-6 md:grid-cols-2">
+            {skills.map(([n, v], index) => (
+              <AnimatedSkill key={n} name={n} value={v} index={index} visible={skillMotion.visible} />
             ))}
           </div>
         </section>
@@ -142,11 +147,11 @@ function Index() {
           <h2 className="mt-4 text-4xl font-bold tracking-tight">Four languages. More possibilities.</h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {langs.map(([c, n, l]) => (
-              <div key={c} className="rounded-xl border bg-card p-6">
+              <MotionCard key={c} className="rounded-xl border bg-card p-6">
                 <p className="text-3xl font-bold text-primary">{c}</p>
                 <p className="mt-6 font-semibold">{n}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{l}</p>
-              </div>
+              </MotionCard>
             ))}
           </div>
         </section>

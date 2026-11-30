@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep portfolio motion in `src/components/portfolio-motion.tsx` and token-based CSS; browser effects initialize after hydration, respect reduced motion, and clean up observers and animation frames to preserve SSR and accessibility.
