@@ -87,7 +87,7 @@ function Index() {
         </div>
       </header>
 
-      <main className="mx-auto w-full px-0 md:px-0 lg:px-0">
+      <main className="mx-auto max-w-full px-0 md:px-0 lg:px-0">
         <section {...heroMotion} id="about" className="hero-motion grid items-center gap-12 py-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:py-28">
           <HeroBackground />
           <div className="min-w-0">
