@@ -55,7 +55,7 @@ function Label({ children }: { children: React.ReactNode }) {
 
 function Orbit() {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-md">
+    <div className="relative mx-auto aspect-square w-full max-w-md lg:max-w-xl 2xl:max-w-2xl">
       <div className="absolute inset-[10%] rounded-full bg-[radial-gradient(circle,var(--violet)_0%,transparent_65%)] opacity-25" />
       <svg viewBox="0 0 400 400" className="absolute inset-0 animate-[spin_40s_linear_infinite]">
         <circle cx="200" cy="200" r="190" fill="none" stroke="var(--border)" strokeDasharray="2 8" />
@@ -78,23 +78,23 @@ function Index() {
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
       <header className="sticky top-0 z-20 border-b border-border/50 bg-background/80 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <a href="#" className="text-xl font-bold">ozodbek.dev</a>
+        <div className="mx-auto grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-6 py-4 sm:flex sm:justify-between md:px-12 lg:px-16">
+          <a href="#" className="min-w-0 truncate text-xl font-bold">ozodbek.dev</a>
           <nav className="hidden gap-6 text-sm text-muted-foreground md:flex">
             {nav.map((n) => <a key={n} href={`#${n.toLowerCase()}`} className="hover:text-foreground">{n}</a>)}
           </nav>
-          <a href="#contact" className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground">Hire Me <ArrowUpRight className="size-4" /></a>
+          <a href="#contact" className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground">Hire Me <ArrowUpRight className="size-4 shrink-0" /></a>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6">
-        <section {...heroMotion} id="about" className="hero-motion grid items-center gap-12 py-20 lg:grid-cols-[1.2fr_1fr] lg:py-28">
+      <main className="mx-auto w-full px-6 md:px-12 lg:px-16">
+        <section {...heroMotion} id="about" className="hero-motion grid items-center gap-12 py-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:py-28">
           <HeroBackground />
-          <div>
+          <div className="min-w-0">
             <span className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium text-teal"><span className="size-1.5 rounded-full bg-teal" />AVAILABLE FOR OPPORTUNITIES</span>
             <p className="mt-8">Hey, I’m Ozodbek.</p>
             <h1 className="mt-6 text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">Full-Stack &amp; Mobile Developer</h1>
-            <p className="mt-6 max-w-md text-muted-foreground">I turn complex problems into thoughtful digital experiences. Building for the web, crafting for mobile, and always exploring what’s next.</p>
+            <p className="mt-6 max-w-md text-muted-foreground lg:max-w-xl">I turn complex problems into thoughtful digital experiences. Building for the web, crafting for mobile, and always exploring what’s next.</p>
             <div className="mt-8 flex flex-wrap gap-4"><Btn href="#projects">View My Work</Btn><Btn href="#contact">Contact Me</Btn></div>
             <p className="mt-8 text-xs uppercase text-muted-foreground">Based in Czechia / Open to the world</p>
           </div>
