@@ -33,7 +33,7 @@ const socials = [
   { icon: Github, label: "GitHub", href: "https://github.com/newMuzod" },
   { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/ozodbek-musoev-832781221/" },
   { icon: Send, label: "Telegram", href: "https://t.me/musoev_ozodbek" },
-  { icon: Mail, label: "Email", href: "mail:musayev.2502@gmail.com" },
+  { icon: Mail, label: "Email", href: "musayev.2502@gmail.com" },
 ];
 
 function Btn({ href, children }: { href: string; children: React.ReactNode }) {
