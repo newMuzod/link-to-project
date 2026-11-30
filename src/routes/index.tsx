@@ -30,10 +30,10 @@ const langs = [["UZ", "Uzbek", "Native"], ["RU", "Russian", "Fluent"], ["EN", "E
 const bars = [30, 55, 90, 60, 85, 50, 80, 45, 75];
 
 const socials = [
-  { icon: Github, label: "GitHub", href: "https://github.com/ozodbek" },
-  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/ozodbek" },
-  { icon: Send, label: "Telegram", href: "https://t.me/ozodbek" },
-  { icon: Mail, label: "Email", href: "mailto:hello@ozodbek.dev" },
+  { icon: Github, label: "GitHub", href: "https://github.com/newMuzod" },
+  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/ozodbek-musoev-832781221/" },
+  { icon: Send, label: "Telegram", href: "https://t.me/musoev_ozodbek" },
+  { icon: Mail, label: "Email", href: "mailto:musayev.2502@gmail.com" },
 ];
 
 function Btn({ href, children }: { href: string; children: React.ReactNode }) {
