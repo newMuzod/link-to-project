@@ -77,9 +77,6 @@
 }
 
 :root {
-  --overflow-x: hidden;
-  --width: 100%;
-  --max-width: 100vw;
   --radius: 0.625rem;
   --background: oklch(0.13 0.01 280);
   --foreground: oklch(0.97 0.005 280);
