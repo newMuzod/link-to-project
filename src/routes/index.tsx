@@ -29,6 +29,13 @@ const skills = [["HTML", 95], ["CSS", 90], ["JavaScript", 88], ["TypeScript", 80
 const langs = [["UZ", "Uzbek", "Native"], ["RU", "Russian", "Fluent"], ["EN", "English", "Professional / Upper-Intermediate"], ["CZ", "Czech", "Conversational / Intermediate"]];
 const bars = [30, 55, 90, 60, 85, 50, 80, 45, 75];
 
+const socials = [
+  { icon: Github, label: "GitHub", href: "https://github.com/ozodbek" },
+  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/ozodbek" },
+  { icon: Send, label: "Telegram", href: "https://t.me/ozodbek" },
+  { icon: Mail, label: "Email", href: "mailto:hello@ozodbek.dev" },
+];
+
 function Btn({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <a href={href} className="inline-flex items-center justify-center gap-3 rounded-md bg-primary px-10 py-3 text-sm font-medium text-primary-foreground transition hover:brightness-110">
@@ -150,9 +157,19 @@ function Index() {
             <h2 className="mt-4 text-4xl font-bold tracking-tight">Have something in mind?<br /><span className="text-primary">Let’s build something great.</span></h2>
             <p className="mt-6 text-muted-foreground">Have a project, an opportunity, or just a good question? I’d love to hear from you.</p>
             <div className="mt-8 flex gap-3">
-              {[Github, Linkedin, Send, Mail].map((I, i) => <span key={i} className="grid size-11 place-items-center rounded-md border bg-card"><I className="size-5" /></span>)}
+              {socials.map(({ icon: I, label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  {...(href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                  aria-label={label}
+                  title={label}
+                  className="grid size-11 place-items-center rounded-md border bg-card transition hover:border-primary hover:text-primary"
+                >
+                  <I className="size-5" />
+                </a>
+              ))}
             </div>
-            <p className="mt-4 text-xs text-muted-foreground">Social profiles will be connected soon.</p>
           </div>
           <form className="space-y-4 rounded-xl border bg-card p-6" onSubmit={(e) => e.preventDefault()}>
             {["Name", "Email"].map((f) => (
