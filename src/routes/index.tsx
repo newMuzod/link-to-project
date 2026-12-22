@@ -187,8 +187,8 @@ function HexGridBackdrop() {
       sourcePos.y += (targetPos.y - sourcePos.y) * 0.08;
 
       const k = (t % switchFrames) / switchFrames;
-      const c1 = SOFT_PALETTE[colorIdx];
-      const c2 = SOFT_PALETTE[(colorIdx + 1) % SOFT_PALETTE.length];
+      const c1 = SOFT_PALETTE[colorIdx] ?? SOFT_PALETTE[0]!;
+      const c2 = SOFT_PALETTE[(colorIdx + 1) % SOFT_PALETTE.length] ?? SOFT_PALETTE[0]!;
       const r = Math.round(c1[0] * (1 - k) + c2[0] * k);
       const g = Math.round(c1[1] * (1 - k) + c2[1] * k);
       const b = Math.round(c1[2] * (1 - k) + c2[2] * k);
@@ -469,9 +469,11 @@ function Navbar() {
       setScrolled(window.scrollY > 20);
 
       for (let i = nav.length - 1; i >= 0; i--) {
-        const el = document.querySelector(nav[i].href);
+        const item = nav[i];
+        if (!item) continue;
+        const el = document.querySelector(item.href);
         if (el && el.getBoundingClientRect().top <= 150) {
-          setActive(nav[i].href);
+          setActive(item.href);
           break;
         }
       }
